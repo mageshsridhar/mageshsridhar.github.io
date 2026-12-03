@@ -198,6 +198,7 @@
       this.append(svg);
 
       this.render(0);
+      this.frame = undefined;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       // Optional `delay` attribute (ms): hold the first frame before the loop starts
@@ -217,7 +218,15 @@
       this.io?.disconnect();
     }
 
+    // Read by the hero face, which follows the ball: the current loop frame (100 fps,
+    // undefined until the loop starts) and the ball's centre on screen.
+    ballPoint() {
+      const r = this.nodes[2][0].getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
     render(f) {
+      this.frame = f;
       PARTS.forEach((p, n) => {
         const [x, y] = sample(p.pos, f);
         const size = p.size && sample(p.size, f);

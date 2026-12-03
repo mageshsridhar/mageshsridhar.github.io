@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=85">
+  <link rel="stylesheet" href="style.css?v=86">
   <script>
     // Set the theme before the page paints so there is no flash of the wrong colors
     (() => {
@@ -46,7 +46,7 @@
 
   <main>
     <section id="hero" class="hero">
-      <img class="hero-photo" src="assets/hero-960.webp" srcset="assets/hero-800.webp 800w, assets/hero-960.webp 958w" sizes="(min-width: 1000px) min(45vw, 590px), 100vw" fetchpriority="high" alt="Portrait of Magesh Sridhar">
+      <div class="hero-photo hero-face" role="img" aria-label="Cartoon of Magesh Sridhar"><canvas></canvas></div>
       <div class="hero-text">
       <div class="hero-copy">
         <p class="hero-line">Hello there <span class="wave" role="img" aria-label="waving hand">👋🏽</span></p>
@@ -419,7 +419,7 @@
     <p class="footer-where">Based in Tempe, Arizona<span class="footer-time" hidden> · <time id="local-time"></time> local time</span></p>
     <p>© <span id="year"></span> Magesh Sridhar <span class="footer-sep" aria-hidden="true">·</span> <a class="made-with" href="https://claude.com/claude-code" target="_blank" rel="noopener">Built with <svg class="claude-mark" viewBox="0 0 12 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#D97757" d="M2 1h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM3 1h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM4 1h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM5 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM7 1h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1z"/></svg> Claude Code</a></p>
   </footer>
-  <script src="components/animations-word.js?v=3"></script>
+  <script src="components/animations-word.js?v=4"></script>
   <!-- "View all projects": every project, opened from the button under the grid -->
   <dialog class="pm" aria-labelledby="pm-title">
     <div class="pm-sheet">
@@ -436,6 +436,7 @@
     </div>
   </dialog>
   <script src="script.js?v=19"></script>
+  <script type="module" src="hero-face.js"></script>
   <!-- Visitor and click counts (GoatCounter: no cookies). Skips localhost and
        local network addresses. Links opt in with data-goatcounter-click. -->
   <script data-goatcounter="https://mageshsridhar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

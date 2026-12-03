@@ -1307,3 +1307,23 @@ html.pm-locked { overflow: hidden; }
 
 /* Watch card: a stronger orange wash than the other cards' 12% tint */
 .track.bento .b-wa { background: color-mix(in srgb, var(--tint) 18%, var(--card)); }
+
+/* Hero: the Character Rigging head (hero-face.js) in place of the photo. The canvas
+   fades in once the face has drawn. */
+.hero-face { position: relative; overflow: hidden; background: none; box-shadow: none; border-radius: 0; }
+.hero-face canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s ease; }
+/* Phones and iPad: the box hugs the head (the artboard's head spans x 84-634, y 54-662
+   of 720), so spacing around it is set here rather than by empty canvas. The canvas
+   overflows the box by the artboard's margins, so nods and turns never clip. */
+@media (max-width: 999px) {
+  .hero-face {
+    width: auto; aspect-ratio: 550 / 608; margin: 24px auto 0; overflow: visible;
+    height: min(440px, 44vh);
+  }
+  .hero-face canvas { inset: -8.88% auto auto -15.27%; width: 130.91%; height: 118.42%; }
+  .hero-copy { margin-top: 32px; }
+}
+@media (max-width: 600px) {
+  .hero-face { height: min(270px, 36vh); }
+  .hero-copy { margin-top: 28px; }
+}
