@@ -1178,8 +1178,35 @@ html.pm-locked { overflow: hidden; }
   .pm-head { padding: 16px 16px 14px 20px; }
   .pm-head h2 { font-size: 17px; }
   .pm-grid { grid-template-columns: 1fr; padding: 16px 16px 28px; gap: 12px; }
-  .pm-card { --dh: 280px; }
   .pm-card .gh { min-height: 44px; padding: 10px 24px; font-size: 15px; gap: 8px; }
+  /* Phones: text and button on the left, a device on the right that peeks
+     up from the card's bottom edge, its base cut off a little, so more projects
+     fit on screen and there's less to scroll. */
+  .pm-card {
+    --dh: min(232px, 62vw);          /* device height, whole; smaller on narrow phones */
+    --cut: calc(var(--dh) * .14);    /* how much of it hangs below the card */
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr;
+    column-gap: 14px; padding: 18px 16px 18px 18px;
+  }
+  .pm-card .slide-text { grid-column: 1; grid-row: 1; }
+  .pm-card .gh { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; padding: 10px 18px; }
+  .pm-card .device {
+    grid-column: 2; grid-row: 1 / 3; align-self: start;
+    /* the bottom padding and the cut don't count toward the card's height */
+    margin: 4px 0 calc(-18px - var(--cut));
+  }
+  .pm-card:hover .device { transform: none; }
+  /* The wider iPad also runs off the right edge, so its text column stays as wide
+     as the phones'. The watch shows whole. */
+  .pm-card:has(.ipad) { --dh: min(210px, 56vw); --cut: calc(var(--dh) * .12); }
+  .pm-card .ipad { margin-right: -36px; }
+  .pm-card:has(.watch) { --dh: min(204px, 54vw); }
+  .pm-card .gh, .pm-card .made { white-space: nowrap; }
+  .pm-card .made { font-size: 9.5px; gap: 4px; }
+  .pm-card .made svg { height: 14px; }
+  .pm-card .badge { height: 20px; margin: -2px 0 -2px 4px; }
+  .pm-card h3 { font-size: 18px; }
+  .pm-card p { font-size: 13.5px; }
 }
 
 /* Device shadows. A copy of the frame image sits behind the video and casts the
