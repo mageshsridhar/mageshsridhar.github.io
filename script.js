@@ -1,35 +1,34 @@
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Bento cards: a glow that follows the cursor (mouse/trackpad only)
-(() => {
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  // The glow eases toward the pointer each frame, so it drifts after the cursor
-  // rather than snapping to it.
-  document.querySelectorAll(".bento .slide").forEach((card) => {
-    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-    const set = () => {
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
-    };
-    const step = () => {
-      x += (tx - x) * 0.12;
-      y += (ty - y) * 0.12;
-      set();
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
-    };
-    const target = (e) => {
-      const r = card.getBoundingClientRect();
-      tx = e.clientX - r.left;
-      ty = e.clientY - r.top;
-    };
-    card.addEventListener("pointerenter", (e) => { target(e); x = tx; y = ty; set(); });
-    card.addEventListener("pointermove", (e) => {
-      target(e);
-      if (!raf) raf = requestAnimationFrame(step);
-    });
+// Bento cards (and the cards in the "View all projects" modal): a glow that
+// follows the cursor (mouse/trackpad only). The glow eases toward the pointer
+// each frame, so it drifts after the cursor rather than snapping to it.
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+function followPointer(card) {
+  let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+  const set = () => {
+    card.style.setProperty("--mx", `${x}px`);
+    card.style.setProperty("--my", `${y}px`);
+  };
+  const step = () => {
+    x += (tx - x) * 0.12;
+    y += (ty - y) * 0.12;
+    set();
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+  };
+  const target = (e) => {
+    const r = card.getBoundingClientRect();
+    tx = e.clientX - r.left;
+    ty = e.clientY - r.top;
+  };
+  card.addEventListener("pointerenter", (e) => { target(e); x = tx; y = ty; set(); });
+  card.addEventListener("pointermove", (e) => {
+    target(e);
+    if (!raf) raf = requestAnimationFrame(step);
   });
-})();
+}
+if (finePointer) document.querySelectorAll(".bento .slide").forEach(followPointer);
 
 // Hero photo: keep the eyes on the top rule-of-thirds line at any size.
 (() => {
@@ -251,6 +250,102 @@ document.getElementById("year").textContent = new Date().getFullYear();
     // start it again.
     v.addEventListener("canplay", () => { if (onScreen.has(v) && v.paused) play(v); });
   });
+})();
+
+// "View all projects": a sheet with every project, built from copies of the
+// page's cards plus the ones kept in <template id="pm-extras">. Like an iOS
+// sheet it rises from below the screen and drops back down, on the springs set
+// in the CSS; with Reduce Motion it cross-fades instead, as iOS does. Its demos
+// play only while on screen, and the page's own demos pause while it's open.
+(() => {
+  const dialog = document.querySelector(".pm");
+  const opener = document.querySelector(".pm-open");
+  if (!dialog || !opener) return;
+  const grid = dialog.querySelector(".pm-grid");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const cards = [
+    ...document.querySelectorAll("#projects .track .slide"),
+    ...document.getElementById("pm-extras").content.querySelectorAll(".slide"),
+  ];
+  for (const source of cards) {
+    const card = source.cloneNode(true);
+    card.className = "pm-card";
+    card.removeAttribute("id");
+    card.querySelectorAll("video").forEach((v) => {
+      v.preload = "none";
+      v.autoplay = false;
+      // the same poster still behind the video as on the page (see above)
+      if (v.poster && !v.previousElementSibling?.matches("img.screen")) {
+        const still = document.createElement("img");
+        still.className = "screen";
+        still.src = v.getAttribute("poster");
+        still.alt = "";
+        still.setAttribute("aria-hidden", "true");
+        v.before(still);
+      }
+    });
+    grid.appendChild(card);
+    if (finePointer) followPointer(card);
+  }
+  dialog.querySelector(".pm-sub").textContent = `${cards.length} apps and animations`;
+  opener.querySelector(".pm-count").textContent = cards.length;
+
+  const videos = [...grid.querySelectorAll("video")];
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && !reduce.matches) { target.preload = "auto"; target.play().catch(() => {}); }
+      else target.pause();
+    }
+  }, { root: grid, threshold: 0.2 });
+
+  let pagePlaying = [];
+  const css = getComputedStyle(dialog);
+  const spring = (name) => ({
+    duration: parseFloat(css.getPropertyValue(`--pm-${name}-ms`)),
+    easing: css.getPropertyValue(`--pm-${name}-ease`).trim(),
+  });
+  const fade = { duration: 200, easing: "ease" };
+  // far enough to start fully below the bottom edge of the window
+  const offscreen = () => innerHeight - dialog.getBoundingClientRect().top;
+
+  const open = () => {
+    pagePlaying = [...document.querySelectorAll("#projects .track video.screen")].filter((v) => !v.paused);
+    pagePlaying.forEach((v) => v.pause());
+    document.documentElement.classList.add("pm-locked");
+    dialog.showModal();
+    grid.scrollTop = 0;
+    videos.forEach((v) => seen.observe(v));
+    requestAnimationFrame(() => dialog.classList.add("pm-shown"));
+    if (reduce.matches) dialog.animate([{ opacity: 0 }, { opacity: 1 }], fade);
+    else dialog.animate([{ transform: `translateY(${offscreen()}px)` }, { transform: "none" }], spring("open"));
+  };
+  let closing = false;
+  const close = async () => {
+    if (closing) return;
+    closing = true;
+    dialog.classList.add("pm-leaving");
+    dialog.classList.remove("pm-shown");
+    const to = reduce.matches ? { opacity: 0 } : { transform: `translateY(${offscreen()}px)` };
+    await dialog.animate([{ opacity: 1, transform: "none" }, to],
+      { ...(reduce.matches ? fade : spring("close")), fill: "forwards" }).finished;
+    dialog.close();
+    dialog.getAnimations().forEach((a) => a.cancel());
+    dialog.classList.remove("pm-leaving");
+    closing = false;
+  };
+  dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("pm-locked");
+    videos.forEach((v) => { seen.unobserve(v); v.pause(); });
+    pagePlaying.forEach((v) => v.play().catch(() => {}));
+    pagePlaying = [];
+    // back to the button that opened it (Safari doesn't focus a clicked button,
+    // so the browser alone would leave focus at the top of the page)
+    opener.focus({ preventScroll: true });
+  });
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });    // Esc
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); }); // the dimmed area
+  dialog.querySelector(".pm-close").addEventListener("click", close);
+  opener.addEventListener("click", open);
 })();
 
 // Phone menu: the floating button grows into a panel with the avatar, theme

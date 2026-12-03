@@ -309,7 +309,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .arrow { background: var(--card); box-shadow: 0 2px 10px rgba(0, 0, 0, .14); }
   .arrow:hover, [data-theme="dark"] .arrow { background: var(--card); }
 
-  /* "View on GitHub" takes its card's colour: a stronger tint of the card
+  /* "GitHub ↗" takes its card's colour: a stronger tint of the card
      with deep text in that hue (light mode) or light text (dark mode), the
      same recipe as the hero's Email button. The GitHub mark is redrawn in
      the text colour via a mask, since the icon file itself is white. */
@@ -335,7 +335,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* iPad (tablet) carousel: every card has the same layout. Text top-left, a
    compact "GitHub ↗" button pinned top-right, and the device centred, larger
    than on desktop, with its top at the same height on every card (172px down,
-   where the Dynamic Scroll phone sits) and running off the bottom edge. */
+   where the phones sit) and running off the bottom edge. */
 @media (min-width: 601px) and (max-width: 899px) {
   .track .slide {
     --pw: 256px;   /* phone width on iPad (228px on desktop) */
@@ -355,7 +355,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
     position: absolute; top: 28px; right: 28px; z-index: 2; margin: 0;
     min-height: 40px; padding: 8px 14px; font-size: 14px; gap: 6px;
   }
-  .track .gh-view { display: none; }
   /* devices centred, all starting at the same height */
   .track .device { position: absolute; top: 172px; left: 50%; margin: 0; transform: translateX(-50%); }
   .track .phone { width: var(--pw); }
@@ -371,22 +370,21 @@ a, button { -webkit-tap-highlight-color: transparent; }
     display: grid; overflow: visible; gap: 16px;
     /* Six columns so the first row can split like the hero: Color Theory ends
        where the hero photo ends (the hero is 1.1fr / 1fr with a 48px gap). The
-       middle pair is uneven, so every card below still gets an equal third. */
+       third row splits the same way. The middle pair is uneven, so the cards in
+       the other rows still get equal thirds. */
     grid-template-columns: 1fr 1fr 1.061fr .939fr 1fr 1fr;
     grid-auto-rows: 250px;
     grid-template-areas:
       "ct ct ct ko ko ko"
       "ct ct ct ko ko ko"
-      "tt tt tt tt pk pk"
-      "tt tt tt tt pk pk"
-      "ly ly wa wa he he"
-      "ly ly wa wa he he"
-      "ht ht ds ds ds ds"
-      "ht ht ds ds ds ds";
+      "tt tt tt tt wa wa"
+      "tt tt tt tt wa wa"
+      "ly ly ly cr cr cr"
+      "ly ly ly cr cr cr";
   }
-  .b-ct { grid-area: ct; } .b-ly { grid-area: ly; } .b-ht { grid-area: ht; }
-  .b-wa { grid-area: wa; } .b-he { grid-area: he; } .b-ds { grid-area: ds; }
-  .b-ko { grid-area: ko; } .b-tt { grid-area: tt; } .b-pk { grid-area: pk; }
+  .b-ct { grid-area: ct; } .b-ly { grid-area: ly; }
+  .b-wa { grid-area: wa; }
+  .b-ko { grid-area: ko; } .b-tt { grid-area: tt; } .b-cr { grid-area: cr; }
 
   /* Each card sets --tint; the hover glow is a little softer in dark mode */
   .bento { --glow-peak: 34%; }
@@ -444,38 +442,31 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .bento .phone { width: 228px; margin: auto auto -124px; }
 
   /* Wide cards: text on the left, device on the right */
-  .bento .b-ct, .bento .b-ko, .bento .b-ds { flex-direction: row; gap: 40px; }
-  .b-ct .slide-text, .b-ko .slide-text, .b-ds .slide-text { flex: 1; min-width: 0; padding-bottom: 28px; }
-  /* First row: large phones beside the text, up to 300px but never more than
-     54% of the card. Each phone's top sits level with the label, like the
-     iPad below, and the rest runs off the bottom edge (the card clips it). */
-  .bento .b-ct, .bento .b-ko { gap: 32px; }
-  .b-ct .phone, .b-ko .phone {
+  .bento .b-ct, .bento .b-ko, .bento .b-ly, .bento .b-cr { flex-direction: row; gap: 40px; }
+  .b-ct .slide-text, .b-ko .slide-text, .b-ly .slide-text, .b-cr .slide-text { flex: 1; min-width: 0; padding-bottom: 28px; }
+  /* First and third rows: large phones beside the text, up to 300px but never
+     more than 54% of the card. Each phone's top sits level with the label, like
+     the iPad, and the rest runs off the bottom edge (the card clips it). */
+  .bento .b-ct, .bento .b-ko, .bento .b-ly, .bento .b-cr { gap: 32px; }
+  .b-ct .phone, .b-ko .phone, .b-ly .phone, .b-cr .phone {
     width: min(300px, 54%); flex-shrink: 0; align-self: flex-start;
     margin: 0 16px 0 0;
   }
   /* Narrower desktop windows (900–1199px): there isn't room for a phone big
-     enough to reach the bottom edge beside the text, so these two cards stack
+     enough to reach the bottom edge beside the text, so these four cards stack
      like the others: text on top, a 228px phone below, running off the edge.
      The WWDC21 badge moves up next to the label, as on iPad and phones. */
   @media (max-width: 1199px) {
-    .bento .b-ct, .bento .b-ko { flex-direction: column; gap: 0; }
-    .b-ct .slide-text, .b-ko .slide-text { flex: none; padding-bottom: 0; }
-    .b-ct .phone, .b-ko .phone { width: 228px; align-self: center; margin: auto auto -124px; }
+    .bento .b-ct, .bento .b-ko, .bento .b-ly, .bento .b-cr { flex-direction: column; gap: 0; }
+    .b-ct .slide-text, .b-ko .slide-text, .b-ly .slide-text, .b-cr .slide-text { flex: none; padding-bottom: 0; }
+    .b-ct .phone, .b-ko .phone, .b-ly .phone, .b-cr .phone { width: 228px; align-self: center; margin: auto auto -124px; }
     .track.bento .b-ct .slide-text { flex-flow: row wrap; align-items: center; gap: 8px 10px; }
     .track.bento .b-ct .slide-text > :not(.made):not(.badge) { flex-basis: 100%; order: 2; }
     .track.bento .b-ct .badge { order: 1; width: auto; height: 26px; margin: -4.5px 0; }
   }
-  /* Dynamic Scroll: larger phone running off the bottom edge like the others,
-     cropped just below its "Change Scroll Direction" button */
-  .b-ds .phone {
-    --pw: min(274px, 44%);
-    width: var(--pw); flex-shrink: 0; align-self: flex-end;
-    margin: 0 4px calc(var(--pw) * -0.27) 0;
-  }
-  .b-ct h3, .b-ko h3, .b-tt h3 { font-size: 32px; }
-  .b-ct p, .b-ko p, .b-tt p { font-size: 16px; }
-  /* Tic-Tac-Toe: two-thirds of its row (Picker Explorations takes the last
+  .b-ct h3, .b-ko h3, .b-ly h3, .b-cr h3, .b-tt h3 { font-size: 32px; }
+  .b-ct p, .b-ko p, .b-ly p, .b-cr p, .b-tt p { font-size: 16px; }
+  /* Tic-Tac-Toe: two-thirds of its row (the watch takes the last
      third), iPad on the right with only the strip under the 3:4 video running
      off the bottom edge. The iPad keeps 400px where the card is wide enough
      and gives the text at least 240px otherwise. */
@@ -494,7 +485,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
     .b-tt .ipad { width: min(380px, 100%); align-self: center; margin: 24px auto -300px; }
   }
 
-  /* Watch card: tall, whole watch shown below the text */
+  /* Watch card: tall, whole watch shown below the text, beside Tic-Tac-Toe */
   .bento .b-wa { padding-bottom: 0; } /* watch runs off the bottom edge, like the phones */
   /* height-driven so it shrinks to whatever space the text leaves */
   .b-wa .watch {
@@ -972,7 +963,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Project links. Phones/tablets: the normal purple "Github" button.
    Desktop bento: the button is hidden and the link covers the whole card.
-   On hover/focus only the card's text blurs out and "View on GitHub" takes
+   On hover/focus only the card's text blurs out and "GitHub ↗" takes
    its place; the device stays sharp. */
 .gh-hover { display: none; }
 @media (min-width: 900px) {
@@ -1003,6 +994,192 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .bento .slide > .gh:focus-visible .gh-hover { opacity: 1; transform: none; }
   .bento .slide:hover .gh-arrow { transform: translate(3px, -3px); }
   .bento .slide > .gh:focus-visible { outline: 3px solid var(--tint); outline-offset: 3px; }
+}
+
+/* "View all projects": a button under the grid opens a sheet with every
+   project. Cards are copies of the page's slides (script.js), laid out with
+   each device whole above its text. */
+.pm-more { display: flex; justify-content: center; margin-top: 32px; }
+.pm-open {
+  background: color-mix(in srgb, var(--shirt) 14%, var(--card)); color: var(--accent-ink);
+  border: 1.5px solid color-mix(in srgb, var(--shirt) 45%, var(--card)); cursor: pointer;
+}
+.pm-open:hover { background: color-mix(in srgb, var(--shirt) 22%, var(--card)); transform: translateY(-1px); }
+.pm-count {
+  font-size: 12px; font-weight: 600; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px;
+  display: inline-grid; place-items: center; background: var(--accent); color: #fff;
+}
+
+html.pm-locked { overflow: hidden; }
+.pm {
+  width: min(1160px, 100vw - 48px); height: calc(100dvh - 32px);
+  max-width: none; max-height: none; margin: auto; padding: 0; border: 0;
+  border-radius: 28px; background: var(--bg); color: var(--text);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .28); overflow: hidden;
+}
+/* Like an iOS sheet: it rises and drops on no-bounce springs (damping 1;
+   0.6s response in, 0.5s out), written as linear() curves. script.js reads
+   these for the sheet, and the dim fades in step on the same curve. */
+.pm {
+  --pm-open-ms: 881; --pm-close-ms: 735;
+  --pm-open-ease: linear(0.0000, 0.0229, 0.0788, 0.1531, 0.2359, 0.3206, 0.4028, 0.4800, 0.5507, 0.6144, 0.6709, 0.7205, 0.7636, 0.8008, 0.8327, 0.8600, 0.8831, 0.9026, 0.9190, 0.9328, 0.9444, 0.9540, 0.9621, 0.9687, 0.9743, 0.9789, 0.9826, 0.9858, 0.9883, 0.9905, 0.9922, 0.9936, 0.9948, 0.9958, 0.9965, 0.9972, 0.9977, 0.9981, 0.9985, 0.9988, 1);
+  --pm-close-ease: linear(0.0000, 0.0229, 0.0788, 0.1531, 0.2359, 0.3206, 0.4028, 0.4800, 0.5507, 0.6144, 0.6709, 0.7205, 0.7636, 0.8008, 0.8327, 0.8600, 0.8831, 0.9026, 0.9190, 0.9328, 0.9444, 0.9540, 0.9621, 0.9687, 0.9743, 0.9789, 0.9826, 0.9858, 0.9883, 0.9905, 0.9922, 0.9936, 0.9948, 0.9958, 0.9965, 0.9972, 0.9977, 0.9981, 0.9985, 0.9988, 1);
+}
+.pm::backdrop { background: rgba(10, 10, 12, 0); transition: background-color 881ms var(--pm-open-ease); }
+.pm.pm-shown::backdrop { background: rgba(10, 10, 12, .5); }
+.pm.pm-leaving::backdrop { transition: background-color 735ms var(--pm-close-ease); }
+.pm-sheet { height: 100%; display: flex; flex-direction: column; }
+.pm-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 24px 18px 32px; border-bottom: 1px solid var(--line);
+}
+.pm-head h2 {
+  font: 700 20px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .26em; margin: 0;
+}
+.pm-sub { color: var(--muted); font: 400 14px/1.4 var(--section-sans); margin-top: 4px; }
+.pm-close {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; flex-shrink: 0;
+  display: grid; place-items: center; color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent); transition: background-color .2s;
+}
+.pm-close:hover { background: color-mix(in srgb, var(--text) 12%, transparent); }
+.pm-close svg { width: 18px; height: 18px; }
+/* a ring only for keyboard focus, not after a click or tap */
+.pm-close:focus-visible, .pm-open:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pm-grid {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: max-content; align-content: start;
+  gap: 16px; padding: 24px 32px 40px;
+  font-family: var(--section-sans);
+}
+
+.pm-card {
+  --dh: 300px;   /* device height */
+  position: relative; overflow: hidden; padding: 0 22px 22px;
+  display: flex; flex-direction: column; text-align: left; border-radius: 20px;
+  background: color-mix(in srgb, var(--tint) 12%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--tint) 18%, transparent);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.pm-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+/* each device whole, at one height, above the text */
+.pm-card .device {
+  order: -1; height: var(--dh); width: auto; margin: 26px auto 22px;
+  transition: transform .35s ease;
+}
+.pm-card:hover .device { transform: translateY(-4px); }
+.pm-card .device .frame { width: auto; height: 100%; }
+.pm-card .phone { aspect-ratio: 700 / 1432; }
+.pm-card .ipad { aspect-ratio: 712 / 1000; }
+.pm-card .watch { aspect-ratio: 600 / 940; }
+.pm-card .ipad .screen { background: #f3f2f9; }   /* the app's own background under the 3:4 video */
+.pm-card .slide-text { align-items: flex-start; align-content: flex-start; gap: 6px; flex-flow: row wrap; padding-top: 0; }
+.pm-card .slide-text > :not(.made):not(.badge) { flex-basis: 100%; order: 2; }
+.pm-card .slide-text .badge { order: 1; }
+.pm-card h3 { font-size: 20px; line-height: 1.2; font-weight: 700; }
+.pm-card p { font-size: 14px; line-height: 1.45; max-width: 34ch; text-wrap: pretty; }
+.pm-card .badge { width: auto; height: 24px; margin: -3.5px 0 -3.5px 4px; }
+/* Same button as the main section on phones and tablets: the card's tint,
+   deep text in that hue, and the GitHub mark redrawn in the text colour */
+.pm-card .gh {
+  align-self: flex-start; margin-top: 14px;
+  min-height: 40px; padding: 8px 14px; font-size: 14px; gap: 6px;
+  background: color-mix(in srgb, var(--tint) 24%, var(--card));
+  color: color-mix(in srgb, var(--tint) 50%, #000);
+  border: 1.5px solid color-mix(in srgb, var(--tint) 45%, var(--card));
+}
+[data-theme="dark"] .pm-card .gh {
+  background: color-mix(in srgb, var(--tint) 26%, var(--card));
+  color: color-mix(in srgb, var(--tint) 45%, #fff);
+  border-color: color-mix(in srgb, var(--tint) 50%, var(--card));
+}
+.pm-card .gh:hover { filter: brightness(.97); }
+.pm-card .gh > img { display: none; }
+.pm-card .gh::before {
+  content: ""; width: 18px; height: 18px; flex-shrink: 0; background: currentColor;
+  -webkit-mask: url("assets/github.svg") center / contain no-repeat;
+          mask: url("assets/github.svg") center / contain no-repeat;
+}
+@media (min-width: 900px) { .pm .pm-card > .gh::before { display: none; } }
+
+/* Desktop: same hover as the featured grid. The link covers the card, a glow
+   and rim follow the cursor, the text blurs out and "GitHub ↗" takes its
+   place while the device stays sharp. Phones keep the GitHub button. */
+@media (min-width: 900px) {
+  .pm { --glow-peak: 34%; }
+  [data-theme="dark"] .pm { --glow-peak: 24%; }
+  .pm .pm-card { padding-bottom: 26px; }
+  .pm .pm-card:hover { transform: translateY(-4px); }
+  /* the device grows down toward "GitHub ↗" */
+  .pm .pm-card .device { transform-origin: 50% 0; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .pm .pm-card:hover .device,
+  .pm .pm-card:has(> .gh:focus-visible) .device { transform: scale(1.14); }
+  .pm .pm-card::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(
+      560px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--tint) var(--glow-peak), transparent) 0%,
+      color-mix(in srgb, var(--tint) calc(var(--glow-peak) * 0.7), transparent) 15%,
+      color-mix(in srgb, var(--tint) calc(var(--glow-peak) * 0.42), transparent) 32%,
+      color-mix(in srgb, var(--tint) calc(var(--glow-peak) * 0.2), transparent) 50%,
+      color-mix(in srgb, var(--tint) calc(var(--glow-peak) * 0.07), transparent) 68%,
+      transparent 85%);
+    opacity: 0; transition: opacity .6s ease;
+  }
+  .pm .pm-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    border-radius: inherit; padding: 1.5px;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--tint) 75%, white) 0%,
+      color-mix(in srgb, var(--tint) 35%, transparent) 40%,
+      transparent 80%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .6s ease;
+  }
+  .pm .pm-card:hover::before, .pm .pm-card:hover::after { opacity: 1; }
+  .pm .pm-card .slide-text, .pm .pm-card .device { position: relative; z-index: 1; }
+
+  .pm .pm-card > .gh {
+    position: absolute; inset: 0; z-index: 3; display: block; align-self: stretch;   /* fill the card */
+    margin: 0; padding: 0; min-height: 0; border-radius: inherit;
+    background: transparent; color: var(--text); border: 0;
+  }
+  .pm .pm-card > .gh:hover { transform: none; filter: none; }
+  .pm .pm-card > .gh > img, .pm .pm-card .gh-label { display: none; }
+
+  .pm .pm-card .slide-text { transition: filter .35s ease, opacity .35s ease; }
+  .pm .pm-card:hover .slide-text,
+  .pm .pm-card:has(> .gh:focus-visible) .slide-text { filter: blur(6px); opacity: .35; }
+
+  /* bottom-left corner, over the blurred text; the size of the grid's */
+  .pm .pm-card .gh-hover {
+    position: absolute; bottom: 24px; left: 22px;
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 700 24px/1.2 var(--sans); letter-spacing: -0.01em; white-space: nowrap;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .3s ease, transform .4s cubic-bezier(.2, .8, .2, 1);
+  }
+  .pm .pm-card .gh-hover img { width: 1em; height: 1em; filter: invert(1); }
+  [data-theme="dark"] .pm .pm-card .gh-hover img { filter: none; }
+  .pm .pm-card:hover .gh-hover,
+  .pm .pm-card > .gh:focus-visible .gh-hover { opacity: 1; transform: none; }
+  .pm .pm-card:hover .gh-arrow { transform: translate(3px, -3px); }
+  .pm .pm-card > .gh:focus-visible { outline: 3px solid var(--tint); outline-offset: 3px; }
+}
+
+
+@media (max-width: 899px) {
+  .pm-grid { grid-template-columns: repeat(2, 1fr); padding: 20px 20px 32px; }
+}
+@media (max-width: 600px) {
+  .pm { width: 100vw; height: 100dvh; border-radius: 0; }
+  .pm-head { padding: 16px 16px 14px 20px; }
+  .pm-head h2 { font-size: 17px; }
+  .pm-grid { grid-template-columns: 1fr; padding: 16px 16px 28px; gap: 12px; }
+  .pm-card { --dh: 280px; }
+  .pm-card .gh { min-height: 44px; padding: 10px 24px; font-size: 15px; gap: 8px; }
 }
 
 /* Device shadows. A copy of the frame image sits behind the video and casts the
